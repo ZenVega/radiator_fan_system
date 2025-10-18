@@ -5,12 +5,13 @@
 #define PIN_DHT22 32
 
 #define SLEEP_MINS 10 //in minutes
-#define CHECK_INTERVAL 10 //is seconds
+#define CHECK_INTERVAL 60 //is seconds
 #define TEMP_THRESH 25 //in deg_C
 #define DEBUG true
+#define LED 13
 
 const int fanSwitchPin = 14;
-int counter;
+int counter = 0;
 
 DHT dht(PIN_DHT22, DHTTYPE);
 float humidity, temperature;
@@ -26,9 +27,14 @@ void printReading(float humidity, float temperature)
 
 void setup()
 {
-  Serial.begin(9600);
+  Serial.begin(115200);
   pinMode(fanSwitchPin, OUTPUT);
-dht.begin();
+    dht.begin();
+}
+
+void test()
+{
+    digitalWrite(fanSwitchPin, HIGH);
 }
 
 void loop()
@@ -53,7 +59,9 @@ void loop()
     else
     {
         digitalWrite(fanSwitchPin, LOW);
+        Serial.print("SLEEP\n");
         esp_sleep_enable_timer_wakeup(SLEEP_MINS * 60ULL * 1000000ULL);
         esp_deep_sleep_start();
+
     }
 }
